@@ -3,74 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hentaiperlan и Kurbatovnikita119 — игры</title>
-<meta name="description" content="Мобильные игры разработчиков Hentaiperlan и Kurbatovnikita119: «ЭХО: Тьма» и «Voltage: завод энергетиков».">
+<meta name="theme-color" content="#020306">
+<title>Perlan Games — мобильные игры</title>
+<meta name="description" content="Perlan Games — независимая студия мобильных игр. ЭХО: Тьма, Voltage: завод энергетиков и новости разработки.">
 <style>
-  :root { --bg: #020306; --card: #0a1018; --line: #16212e; --text: #d8ecff; --muted: #7d93ad; --accent: #8fcaff; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-  header h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; color: var(--accent); letter-spacing: .5px; }
-  header p { margin: 0 0 36px; color: var(--muted); }
-  .game + .game { margin-top: 20px; }
-  .game { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-  .game h2 { margin: 0 0 4px; font-size: 24px; color: #fff; }
-  .tag { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-  .game p { margin: 0 0 12px; }
-  ul { margin: 0 0 16px; padding-left: 20px; }
-  li { margin-bottom: 4px; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; }
-  .btn.main { background: var(--accent); color: #031019; }
-  .btn.alt { border: 1px solid var(--line); color: var(--accent); }
-  .btn:hover { filter: brightness(1.1); }
-  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
-  footer a { color: var(--accent); }
+:root {
+  --bg: #020306;
+  --card: #0a1018;
+  --line: #16212e;
+  --text: #d8ecff;
+  --muted: #91a6be;
+  --accent: #8fcaff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 24px 16px 64px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 12px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+}
+header {
+  padding: 56px 12px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #10243a 0%, transparent 70%
+  );
+}
+header h1 {
+  font-size: clamp(38px, 8vw, 64px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--accent);
+  letter-spacing: 3px;
+}
+header p {
+  margin: 6px 0;
+  color: var(--muted);
+}
+h2 { color: #fff; }
+section { scroll-margin-top: 20px; }
+.game, .news, .media {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.game h3, .news h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #fff;
+}
+.tag {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.status {
+  display: inline-block;
+  border: 1px solid #345675;
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.game p { margin: 0 0 12px; }
+ul {
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+li { margin-bottom: 6px; }
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.btn {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn.main {
+  background: var(--accent);
+  color: #031019;
+}
+.btn.alt {
+  border: 1px solid #345675;
+  color: var(--accent);
+}
+.btn:hover { filter: brightness(1.15); }
+.update {
+  border-left: 3px solid var(--accent);
+  padding: 14px 18px;
+  margin-top: 20px;
+  background: #101c2b;
+  border-radius: 0 10px 10px 0;
+}
+.update p { margin: 8px 0 0; }
+.date {
+  color: var(--muted);
+  font-size: 13px;
+}
+.media {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--muted);
+}
+.media h3 { color: var(--text); }
+footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+footer a { color: var(--accent); }
+@media (max-width: 480px) {
+  .game, .news { padding: 20px; }
+  .buttons .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>Hentaiperlan и Kurbatovnikita119</h1>
-    <p>Независимые разработчики мобильных игр.</p>
-  </header>
 
-  <section class="game">
-    <h2>ЭХО: Тьма</h2>
-    <div class="tag">Хоррор · Android · бесплатно</div>
-    <p>Вокруг полная темнота. Чтобы увидеть мир, нужно издать звук: щелчок на мгновение обводит светом стены и путь вперёд, крик освещает всю округу. Но в темноте живут слепые твари, и они бегут на каждый звук.</p>
-    <ul>
-      <li>Кампания — 8 миров со своими правилами и звёздами за прохождение.</li>
-      <li>Бесконечный спуск — пещера каждый раз новая, а на каждой пятой глубине ждёт Матка.</li>
-      <li>Пещера дня — одна пещера на всех игроков, каждый день новая.</li>
-    </ul>
-    <p>Для игры не нужен интернет. Реклама — только по желанию игрока.</p>
-    <div class="buttons">
-      <a class="btn main" href="https://www.rustore.ru/catalog/app/ru.echogame.darkness">Скачать в RuStore</a>
-      <a class="btn alt" href="privacy.html#echo">Политика конфиденциальности</a>
+<nav>
+  <a href="#games">Игры</a>
+  <a href="#news">Новости</a>
+  <a href="#media">Медиа</a>
+  <a href="#about">О студии</a>
+</nav>
+
+<header>
+  <h1>PERLAN GAMES</h1>
+  <p>Независимая студия мобильных игр</p>
+  <p>Создаём собственные игровые миры.</p>
+</header>
+
+<section id="games">
+  <h2>Наши игры</h2>
+
+  <article class="game">
+    <h3>Voltage: завод энергетиков</h3>
+    <div class="tag">
+      Симулятор · Android · бесплатно
     </div>
-  </section>
+    <span class="status">
+      Новая версия в разработке
+    </span>
 
-  <section class="game">
-    <h2>Voltage: завод энергетиков</h2>
-    <div class="tag">Симулятор · Android · бесплатно</div>
-    <p>Стань директором завода энергетиков и пройди путь от одной линии до энергетической империи. Ходи по заводу сам: закупай сырьё, забирай банки с линий и выкладывай их на полки магазина.</p>
+    <p>
+      Стань директором завода энергетиков
+      и пройди путь от одной производственной
+      линии до энергетической империи.
+    </p>
+
+    <p><strong>Доступная 3D-версия:</strong></p>
+
     <ul>
-      <li>До 8 производственных линий, новые вкусы и конвейер прямо к магазину.</li>
-      <li>Персонал с характером: грузчики, механики, уборщики, упаковщики, охрана и ночная смена.</li>
-      <li>Заказы, задания, поломки и мини-игры, погода, фестивали и ночные воры.</li>
-      <li>Конкурент Spark через дорогу — отбери его покупателей и выкупи завод.</li>
+      <li>До 8 производственных линий и новые вкусы.</li>
+      <li>Управление персоналом и производством.</li>
+      <li>Заказы, поломки, задания и мини-игры.</li>
+      <li>Конкуренция с заводом Spark.</li>
     </ul>
-    <p>Работает без интернета. Без покупок, реклама — по желанию за награду и короткая между днями.</p>
-    <div class="buttons">
-      <a class="btn main" href="https://www.rustore.ru/catalog/app/com.voltage.energytycoon">Скачать в RuStore</a>
-      <a class="btn alt" href="privacy.html#voltage">Политика конфиденциальности</a>
-    </div>
-  </section>
 
-  <footer>
-    <a href="privacy.html">Политика конфиденциальности</a> · <a href="app-ads.txt">app-ads.txt</a>
-  </footer>
+    <p>
+      Работает без интернета. Без покупок,
+      реклама — по желанию за награду
+      и короткая между днями.
+    </p>
+
+    <div class="update">
+      <strong>Будущее Voltage — переход на 2D</strong>
+      <p>
+        Мы перерабатываем игру, создавая новую
+        систему управления заводом, модульное
+        производство, улучшенный интерфейс
+        и более глубокие игровые механики.
+        Новая версия пока не опубликована.
+      </p>
+    </div>
+
+    <div class="buttons">
+      <a class="btn main"
+         href="https://www.rustore.ru/catalog/app/com.voltage.energytycoon">
+        Скачать в RuStore
+      </a>
+      <a class="btn alt" href="privacy.html#voltage">
+        Политика конфиденциальности
+      </a>
+    </div>
+  </article>
+
+  <article class="game">
+    <h3>ЭХО: Тьма</h3>
+    <div class="tag">
+      Хоррор · Android · бесплатно
+    </div>
+
+    <p>
+      Вокруг полная темнота. Чтобы увидеть мир,
+      нужно издать звук. Но в темноте живут
+      слепые твари, которые бегут на каждый звук.
+    </p>
+
+    <ul>
+      <li>Кампания — 8 миров со своими правилами.</li>
+      <li>Бесконечный спуск с новыми пещерами.</li>
+      <li>Матка на каждой пятой глубине.</li>
+      <li>Ежедневная пещера для всех игроков.</li>
+    </ul>
+
+    <p>
+      Для игры не нужен интернет.
+      Реклама — только по желанию игрока.
+    </p>
+
+    <div class="buttons">
+      <a class="btn main"
+         href="https://www.rustore.ru/catalog/app/ru.echogame.darkness">
+        Скачать в RuStore
+      </a>
+      <a class="btn alt" href="privacy.html#echo">
+        Политика конфиденциальности
+      </a>
+    </div>
+  </article>
+</section>
+
+<section id="news">
+  <h2>Новости разработки</h2>
+
+  <article class="news">
+    <div class="date">28 ноября 2026</div>
+    <h3>Voltage: новый завод</h3>
+    <span class="status">В разработке</span>
+
+    <p>
+      Продолжается разработка новой 2D-версии
+      симулятора завода энергетиков.
+    </p>
+
+    <p>Уже реализованы и проходят проверки:</p>
+
+    <ul>
+      <li>Одновременная работа двух линий.</li>
+      <li>Перемещение производственных участков.</li>
+      <li>Анимированные погрузочные ворота.</li>
+      <li>Система заказов и репутации предприятия.</li>
+      <li>Восстановление производства после сбоя.</li>
+    </ul>
+
+    <p>
+      Сейчас продолжается работа над модульным
+      заводом и освещением цеха.
+      Впереди дополнительные проверки на Android.
+    </p>
+  </article>
+</section>
+
+<section id="media">
+  <h2>Скриншоты и видео</h2>
+
+  <div class="media">
+    <h3>Новые материалы готовятся</h3>
+    <p>
+      Здесь появятся кадры обновлённого завода,
+      демонстрации игровых механик и видеоролики
+      по мере разработки.
+    </p>
+  </div>
+</section>
+
+<section id="about">
+  <h2>О студии</h2>
+
+  <div class="game">
+    <h3>Perlan Games</h3>
+    <p>
+      Независимая команда разработчиков
+      мобильных игр.
+    </p>
+    <p>
+      Разработчики:
+      Hentaiperlan и Kurbatovnikita119.
+    </p>
+    <p>
+      Мы развиваем собственные проекты,
+      создаём новые игровые механики
+      и совершенствуем наши игры.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Perlan Games</p>
+  <a href="privacy.html">
+    Политика конфиденциальности
+  </a>
+  ·
+  <a href="app-ads.txt">app-ads.txt</a>
+</footer>
+
 </main>
 </body>
 </html>
